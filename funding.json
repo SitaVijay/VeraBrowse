@@ -1,0 +1,104 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Seethalakshmi",
+    "email": "vijayseetha21@gmail.com",
+    "phone": "",
+    "description": "Owner and maintainer of VeraBrowse. VeraBrowse is free forever. No ads. No tracking. No sponsored results. Community rated. Ratings are community opinions.",
+    "webpageUrl": {
+      "url": "https://sitavijay.github.io/VeraBrowse/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "verabrowse",
+      "name": "VeraBrowse",
+      "description": "VeraBrowse is a free, no ads, no tracking, community rated browsing service. Users type their purpose of visit in their own words, use the site, then rate it at the end for others. Future goals: standalone application for all devices, and real backend so ratings update for everyone at the same time.",
+      "webpageUrl": {
+        "url": "https://sitavijay.github.io/VeraBrowse/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/SitaVijay/VeraBrowse"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["browsing", "safe-browsing", "privacy", "community-rated", "free"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "donate",
+        "type": "payment-provider",
+        "address": "https://pages.razorpay.com/pl_U99591HPLgg9bu/view",
+        "description": "Donate Any Amount via payment link. Contact by email for receipt."
+      },
+      {
+        "guid": "monthly",
+        "type": "payment-provider",
+        "address": "https://rzp.io/rzp/PrQYoP5F",
+        "description": "Monthly Supporter Rs 501 per month."
+      },
+      {
+        "guid": "bank",
+        "type": "bank",
+        "address": "Contact by email for bank details",
+        "description": "Direct bank transfer. Please email for details."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "standalone-app",
+        "status": "active",
+        "name": "Standalone application for all devices",
+        "description": "Funding requirement: Build VeraBrowse as a standalone application for all devices, with no other app needed to open sites. Future goal: free forever, clean, no ads, no tracking.",
+        "amount": 100000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["donate", "bank"]
+      },
+      {
+        "guid": "backend-ratings",
+        "status": "active",
+        "name": "Real backend so ratings update for everyone",
+        "description": "Funding requirement: Real backend so one rating updates for all users at the same time, not only on one phone. Future goal: shared community ratings.",
+        "amount": 50000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["donate", "bank"]
+      },
+      {
+        "guid": "monthly-supporter",
+        "status": "active",
+        "name": "Monthly Supporter",
+        "description": "Monthly support to maintain VeraBrowse and keep it free.",
+        "amount": 501,
+        "currency": "INR",
+        "frequency": "monthly",
+        "channels": ["monthly"]
+      },
+      {
+        "guid": "donate-any-amount",
+        "status": "active",
+        "name": "Donate Any Amount",
+        "description": "Pay anything you wish to support VeraBrowse development. Please donate now to Grow faster and browse safer.",
+        "amount": 0,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["donate", "bank"]
+      }
+    ],
+    "history": [
+      {
+        "year": 2026,
+        "income": 0,
+        "expenses": 0,
+        "taxes": 0,
+        "currency": "INR",
+        "description": "VeraBrowse launched as free service. No income yet from sponsorship."
+      }
+    ]
+  }
+}
