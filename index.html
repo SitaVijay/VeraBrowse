@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeraBrowse - No ads. No tracking. Safe. Private. Community rated.</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#f6f8fb;color:#111}
+header{background:#0b3b8a;color:#fff;padding:20px 16px;text-align:center}
+header h1{margin:0;font-size:28px;letter-spacing:.5px}
+header p{margin:6px 0 0;opacity:.9;font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.search{margin:14px 0;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px}
+.search input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+.search button{margin-top:10px;width:100%;padding:12px;background:#0b3b8a;color:#fff;border:0;border-radius:10px;font-size:16px}
+.note{font-size:13px;color:#555;margin-top:8px}
+.card{background:#fff;border:1px solid #e2e2e2;border-radius:12px;padding:14px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:18px}
+.card small{color:#666}
+.badge{display:inline-block;margin-top:8px;background:#fff3cd;border:1px solid #ffe08a;padding:4px 8px;border-radius:20px;font-size:12px}
+.btn{padding:8px 12px;border-radius:20px;border:1px solid #0b3b8a;background:#fff;color:#0b3b8a;margin:4px 4px 0 0;cursor:pointer}
+.btn.primary{background:#0b3b8a;color:#fff}
+.pay{display:block;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin:10px 0}
+.pay.donate{background:#0b3b8a;color:#fff}
+.pay.month{background:#00a86b;color:#fff}
+.linktext{font-size:12px;word-break:break-all;color:#333;background:#f1f1f1;padding:8px;border-radius:8px}
+footer{margin:26px 0 40px;text-align:center;font-size:14px}
+footer a{color:#0b3b8a;text-decoration:none;margin:0 6px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);padding:20px}
+.modal>div{background:#fff;max-width:680px;margin:20px auto;padding:18px;border-radius:12px;max-height:80vh;overflow:auto}
+</style></head>
+<body>
+<header><h1>VeraBrowse</h1><p>No ads. No tracking. Safe. Private. Community rated.</p></header>
+<div class="wrap">
+<div class="search">
+<label><b>Browse the internet</b></label><br><br>
+<input id="q" placeholder="Browse the internet - type site, category or link">
+<button onclick="handleBrowse()">Open / Search</button>
+<div class="note" id="browseMsg">Type a site name to filter below. Type a link like example.com to open it privately. Private links are not added to the list.</div>
+<div id="privateBox" style="display:none;margin-top:12px;background:#eef4ff;padding:12px;border-radius:10px"></div>
+</div>
+<div id="list"></div>
+<div class="card"><h3>Support VeraBrowse - Free forever</h3>
+<a class="pay donate" href="https://pages.razorpay.com/pl_U99591HPLgg9bu/view" target="_blank" rel="noopener">Donate Any Amount</a>
+<div class="linktext">https://pages.razorpay.com/pl_U99591HPLgg9bu/view</div>
+<a class="pay month" href="https://rzp.io/rzp/PrQYoP5F" target="_blank" rel="noopener">Monthly Supporter Rs 501 per month</a>
+<div class="linktext">https://rzp.io/rzp/PrQYoP5F</div>
+<p class="note">If tap does not open here, long-press the link text to copy it, then paste it in your browser. Razorpay checkout needs a full browser tab.</p>
+</div>
+<footer>
+<a href="#" onclick="openPage('terms');return false">Terms and Conditions</a> |
+<a href="#" onclick="openPage('privacy');return false">Privacy Policy</a> |
+<a href="#" onclick="openPage('refund');return false">Cancellation and Refund</a> |
+<a href="#" onclick="openPage('shipping');return false">Shipping and Exchange</a> |
+<a href="#" onclick="openPage('contact');return false">Contact Us</a>
+<br><br>Contact: vijayseetha21@gmail.com
+</footer>
+</div>
+<div class="modal" id="modal"><div><button onclick="closeModal()">Back</button><div id="modalBody"></div></div></div>
+<script>
+const starter=[
+{name:"Google",domain:"google.com",cat:"Search"},{name:"YouTube",domain:"youtube.com",cat:"Video"},
+{name:"Wikipedia",domain:"wikipedia.org",cat:"Learning"},{name:"Amazon",domain:"amazon.in",cat:"Shopping"},
+{name:"Flipkart",domain:"flipkart.com",cat:"Shopping"},{name:"IRCTC",domain:"irctc.co.in",cat:"Booking"},
+{name:"Khan Academy",domain:"khanacademy.org",cat:"Learning"},{name:"Coursera",domain:"coursera.org",cat:"Learning"},
+{name:"BBC News",domain:"bbc.com",cat:"News"},{name:"The Hindu",domain:"thehindu.com",cat:"News"},
+{name:"HDFC Bank",domain:"hdfcbank.com",cat:"Banking"},{name:"SBI",domain:"sbi.co.in",cat:"Banking"},
+{name:"Paytm",domain:"paytm.com",cat:"Banking"},{name:"MakeMyTrip",domain:"makemytrip.com",cat:"Booking"},
+{name:"LinkedIn",domain:"linkedin.com",cat:"Jobs"},{name:"Indeed",domain:"indeed.com",cat:"Jobs"},
+{name:"Netflix",domain:"netflix.com",cat:"Entertainment"},{name:"Spotify",domain:"spotify.com",cat:"Entertainment"},
+{name:"GitHub",domain:"github.com",cat:"Learning"},{name:"Canva",domain:"canva.com",cat:"Learning"}];
+let ratings=JSON.parse(localStorage.getItem("verabrowse_ratings")||"{}");
+function save(){localStorage.setItem("verabrowse_ratings",JSON.stringify(ratings));}
+function render(){
+ const q=(document.getElementById("q").value||"").toLowerCase();
+ const box=document.getElementById("list"); box.innerHTML="";
+ const filtered=starter.filter(s=>(s.name+" "+s.domain+" "+s.cat).toLowerCase().includes(q));
+ if(!q) box.innerHTML="<p><b>Starter database - all Unrated. Rate to help others.</b></p>";
+ filtered.forEach((s,i)=>{
+  const r=ratings[s.domain]||{count:0,avg:0,reports:0};
+  const el=document.createElement("div"); el.className="card";
+  el.innerHTML=`<h3>${s.name}</h3><small>${s.domain} - ${s.cat}</small><br>
+  <span class="badge">${r.count?("Rated "+r.avg.toFixed(1)+" - "+r.count+" ratings"):"Unrated - Please rate for others !"}</span>
+  ${r.reports?`<br><span style="color:#b00020;font-size:13px">Reported unsafe by ${r.reports} user(s)</span>`:""}
+  <div style="margin-top:10px"><label>Purpose (one word): <input id="pur-${i}" placeholder="e.g. shopping" style="padding:8px;border:1px solid #ccc;border-radius:8px"></label></div>
+  <div style="margin-top:8px">Rate: ${[1,2,3,4,5].map(n=>`<button class="btn" onclick="rate('${s.domain}',${n},${i})">${n} ★</button>`).join("")}
+  <button class="btn" style="border-color:#b00020;color:#b00020" onclick="danger('${s.domain}',${i})">💀 Danger</button></div>
+  <div style="margin-top:8px"><a href="https://${s.domain}" target="_blank" rel="noopener">Visit site</a></div>`;
+  box.appendChild(el);
+ });
+ if(filtered.length===0) box.innerHTML="<p>No results in VeraBrowse list. Type a full link above to browse privately.</p>";
+}
+function rate(domain,stars,i){
+ const purpose=document.getElementById("pur-"+i).value.trim();
+ if(!purpose){alert("Please type one-word purpose first.");return;}
+ const cur=ratings[domain]||{count:0,avg:0,reports:0};
+ cur.avg=((cur.avg*cur.count)+stars)/(cur.count+1); cur.count++; ratings[domain]=cur; save(); render(); alert("Thanks! Rating saved.");
+}
+function danger(domain,i){
+ const purpose=document.getElementById("pur-"+i).value.trim();
+ if(!purpose){alert("Please type one-word purpose first.");return;}
+ const reason=prompt("Type one-word reason why unsafe (typing only):");
+ if(!reason) return;
+ const cur=ratings[domain]||{count:0,avg:0,reports:0};
+ cur.reports=(cur.reports||0)+1; cur.avg=((cur.avg*cur.count)+1)/(cur.count+1); cur.count++; ratings[domain]=cur; save(); render(); alert("Danger report saved. Thank you.");
+}
+function handleBrowse(){
+ const v=document.getElementById("q").value.trim();
+ if(!v) return;
+ if(v.includes(".")||v.startsWith("http")){
+  let url=v; if(!url.startsWith("http")) url="https://"+url;
+  document.getElementById("privateBox").style.display="block";
+  document.getElementById("privateBox").innerHTML=`Private link: <b>${url}</b><br><a href="${url}" target="_blank" rel="noopener">Open link privately</a><br><span class="note">Not added to list. No stars or skull for private links.</span>`;
+  document.getElementById("browseMsg").textContent="Private link ready below.";
+ } else { render(); }
+}
+document.getElementById("q").addEventListener("input",render);
+function openPage(k){
+ const pages={
+  terms:"<h2>Terms and Conditions</h2><p>VeraBrowse is free. Ratings are community opinions, not verified facts. Do not use VeraBrowse for illegal activity.</p>",
+  privacy:"<h2>Privacy Policy</h2><p>VeraBrowse does not sell ads, sponsored placement, user data, higher stars, or removal of danger reports. No tracking. No sponsored results.</p>",
+  refund:"<h2>Cancellation and Refund</h2><p>Donations are voluntary. Monthly Supporter Rs 501 can be cancelled in Razorpay. Contact vijayseetha21@gmail.com for refund help.</p>",
+  shipping:"<h2>Shipping and Exchange</h2><p>VeraBrowse is a digital service. No physical product is shipped. No exchange applies.</p>",
+  contact:"<h2>Contact Us</h2><p>Email: vijayseetha21@gmail.com<br>Owner: VeraBrowse by SitaVijay</p>"
+ };
+ document.getElementById("modalBody").innerHTML=pages[k];
+ document.getElementById("modal").style.display="block";
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+render();
+</script></body></html>
